@@ -21,3 +21,10 @@ class EmbeddingGenerator:
             convert_to_numpy=True,
             show_progress_bar=False
         )
+def create_embeddings(texts):
+    """
+    Wrapper function for generating embeddings.
+    Used by tests and external modules.
+    """
+    generator = EmbeddingGenerator()
+    return generator.generate_embeddings(texts)

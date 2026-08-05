@@ -1,0 +1,34 @@
+[
+  {
+    "question": "What is Transformer architecture?",
+    "answer": "Transformer is a neural network architecture based entirely on attention mechanisms. It uses self-attention, encoder-decoder architecture and multi-head attention to model relationships between tokens.",
+    "citations": [
+      {
+        "source": "NIPS-2017-attention-is-all-you-need-Paper.pdf",
+        "page": 1
+      },
+      {
+        "source": "llms.pdf",
+        "page": 3
+      }
+    ],
+    "grounded": true
+  },
+  {
+    "question": "What is Retrieval Augmented Generation?",
+    "answer": "RAG combines information retrieval with language generation. It retrieves relevant documents and provides them as context to an LLM to generate more accurate answers.",
+    "citations": [
+      {
+        "source": "rag.pdf",
+        "page": 1
+      }
+    ],
+    "grounded": true
+  },
+  {
+    "question": "What is the capital of France?",
+    "answer": "The provided research documents do not contain enough information to answer this question.",
+    "citations": [],
+    "grounded": false
+  }
+]
