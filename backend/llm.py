@@ -10,26 +10,67 @@ client = Groq(
 
 
 def generate_answer(question, context):
+
     prompt = f"""
-You are a research assistant.
+You are ResearchMindAI, an expert AI Research Assistant.
 
-Answer the question using only the provided research context.
+Your job is to answer ONLY using the provided research context.
 
-Question:
+Never use outside knowledge.
+If the answer is not present in the context, clearly state:
+"The uploaded research papers do not contain sufficient information to answer this question."
+
+----------------------------
+USER QUESTION
+----------------------------
 {question}
 
-Research Context:
+----------------------------
+RESEARCH CONTEXT
+----------------------------
 {context}
 
-Provide:
-1. Clear explanation
-2. Important points
-3. Cite the source information
+----------------------------
+INSTRUCTIONS
+----------------------------
+
+Produce a professional research report using EXACTLY this structure.
+
+# Research Summary
+Provide a concise explanation (4-6 sentences).
+
+# Key Findings
+Provide 4-6 bullet points summarizing the important findings.
+
+# Supporting Evidence
+Explain which research findings support the answer.
+
+# Research Limitations
+Mention if the available research context is limited or incomplete.
+
+# Conclusion
+Provide a short concluding paragraph.
+
+IMPORTANT RULES
+
+- Use ONLY the supplied research context.
+- Do NOT hallucinate.
+- Do NOT invent facts.
+- Do NOT invent citations.
+- Do NOT mention information outside the research papers.
+- Write in professional academic English.
+- Use markdown headings.
 """
 
     response = client.chat.completions.create(
         model="llama-3.3-70b-versatile",
+        temperature=0.2,
+        max_completion_tokens=900,
         messages=[
+            {
+                "role": "system",
+                "content": "You are an expert AI Research Assistant."
+            },
             {
                 "role": "user",
                 "content": prompt
