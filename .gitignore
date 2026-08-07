@@ -15,3 +15,11 @@ database/
 node_modules/
 
 .DS_Store
+.env
+outputs/
+__pycache__/
+*.pyc
+backend/test_groq.py
+frontend/test_groq.py
+check_pdf.py
+test_pdf.py

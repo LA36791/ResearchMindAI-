@@ -1,3 +1,4 @@
+import uuid
 import chromadb
 from backend.embeddings import EmbeddingGenerator
 
@@ -20,9 +21,12 @@ class VectorStore:
         metadatas = []
         vectors = embeddings.tolist()
 
-        for i, chunk in enumerate(chunks):
-            ids.append(str(i))
+        for chunk in chunks:
+
+            ids.append(str(uuid.uuid4()))
+
             documents.append(chunk["content"])
+
             metadatas.append({
                 "page": chunk["page"],
                 "source": chunk["source"]
@@ -36,6 +40,7 @@ class VectorStore:
         )
 
     def search(self, embedding, k=5):
+
         return self.collection.query(
             query_embeddings=[embedding.tolist()],
             n_results=k
@@ -43,7 +48,9 @@ class VectorStore:
 
     def retrieve(self, question, k=5):
 
-        embedding = self.embedder.generate_embeddings([question])[0]
+        embedding = self.embedder.generate_embeddings(
+            [question]
+        )[0]
 
         return self.collection.query(
             query_embeddings=[embedding.tolist()],

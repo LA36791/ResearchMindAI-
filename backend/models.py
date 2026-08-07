@@ -1,5 +1,5 @@
 from pydantic import BaseModel
-from typing import List, Optional
+from typing import List
 
 
 class QuestionRequest(BaseModel):
@@ -12,9 +12,25 @@ class SourceDocument(BaseModel):
     content: str
 
 
+class ReliabilityScore(BaseModel):
+    confidence: float
+    evidence_quality: float
+    source_quality: float
+    answer_coverage: float
+    verification_score: float
+
+
+class EvidenceStatus(BaseModel):
+    verified_claims: List[str]
+    partially_verified_claims: List[str]
+    unsupported_claims: List[str]
+
+
 class AnswerResponse(BaseModel):
     answer: str
     sources: List[SourceDocument]
+    reliability: ReliabilityScore
+    evidence_status: EvidenceStatus
 
 
 class UploadResponse(BaseModel):
