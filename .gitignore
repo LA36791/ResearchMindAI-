@@ -1,25 +1,32 @@
+# Environment
 .venv/
 venv/
 .env
+
+# Python cache
 __pycache__/
 *.pyc
 *.pyo
+
+# Logs
 *.log
 
+# IDE
 .vscode/
+
+# Streamlit
 .streamlit/
 
-vector_store/
-database/
+# OS
+.DS_Store
 
+# Node
 node_modules/
 
-.DS_Store
-.env
-outputs/
-__pycache__/
-*.pyc
+# Sensitive test files
 backend/test_groq.py
 frontend/test_groq.py
+
+# Temporary scripts
 check_pdf.py
 test_pdf.py
