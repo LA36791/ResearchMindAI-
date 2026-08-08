@@ -1,142 +1,83 @@
-# 🧠 ResearchMindAI v5.0
+# ResearchMindAI v5.0
 
-## Autonomous AI Research Agent using RAG + Evidence Verification + Citations
+ResearchMindAI is an AI-powered research assistant that uses Retrieval-Augmented Generation (RAG) to answer questions from academic research documents.
 
-ResearchMindAI is an AI-powered research assistant that answers research questions from academic documents using Retrieval-Augmented Generation (RAG).
+The system retrieves relevant information from research papers, uses an LLM to generate an answer, checks the generated response against the retrieved evidence, and provides citations along with confidence and evidence scores.
 
-The system retrieves relevant evidence from research papers, generates answers using an LLM, verifies supporting evidence, provides citations, and calculates reliability scores.
+This project was developed for the Rooman Technologies 24-Hour AI Agent Challenge.
 
-Built for the **Rooman AI Challenge – 24 Hour AI Agent Challenge**.
+## What it does
 
----
+A user enters a research question through the Streamlit interface.
 
-# 🚀 Features
+The system then:
 
-✅ Retrieval-Augmented Generation (RAG)
+1. Optimizes the question for better retrieval.
+2. Searches the indexed research documents using semantic similarity.
+3. Retrieves relevant sections from the documents.
+4. Uses the retrieved evidence to generate an answer with Groq Llama 3.3 70B.
+5. Verifies the generated response against the retrieved evidence.
+6. Provides citations for the supporting sources.
+7. Calculates confidence, verification, and evidence-strength scores.
+8. Displays the final research result and can generate a PDF report.
 
-✅ PDF Research Paper Understanding
+The main workflow is:
 
-✅ Semantic Search using ChromaDB
-
-✅ Groq Llama 3.3 70B Integration
-
-✅ Query Optimization Agent
-
-✅ Evidence Retrieval
-
-✅ Evidence Verification
-
-✅ Automatic Citations
-
-✅ Confidence Scoring
-
-✅ Evidence Strength Analysis
-
-✅ Multi-Agent Research Workflow
-
-✅ FastAPI Backend
-
-✅ Streamlit Frontend
-
-✅ Swagger API Documentation
-
-✅ Automated Pytest Testing
-
-✅ PDF Research Report Export
-
----
-
-# 🏗 System Architecture
-
-```
-                    User Question
-
-                          ↓
-
-              Query Intelligence Agent
-
-                          ↓
-
-                  PDF Document Parser
-
-                          ↓
-
-                  Text Chunking
-
-                          ↓
-
-              Sentence Transformer Embeddings
-
-                          ↓
-
-                ChromaDB Vector Search
-
-                          ↓
-
-             Relevant Evidence Retrieval
-
-                          ↓
-
-                 Groq Llama 3.3 70B
-
-                          ↓
-
-              Evidence Verification Agent
-
-                          ↓
-
-              Confidence Score Engine
-
-                          ↓
-
-        Final Research Report + Citations
-
+```text
+User Question
+      ↓
+Query Optimization
+      ↓
+Document Retrieval
+      ↓
+Evidence Extraction
+      ↓
+LLM Answer Generation
+      ↓
+Evidence Verification
+      ↓
+Citations and Confidence
+      ↓
+Final Research Result
 ```
 
----
+## Features
 
-# 🛠 Technology Stack
+* Retrieval-Augmented Generation
+* Academic PDF document processing
+* Semantic search using Sentence Transformers
+* ChromaDB vector database
+* Groq Llama 3.3 70B
+* Query optimization
+* Evidence retrieval and verification
+* Automatic citations
+* Confidence and evidence-strength scoring
+* FastAPI backend
+* Streamlit frontend
+* Swagger API documentation
+* Pytest tests
+* PDF research report generation
 
-## Backend
+## Technology used
 
-- Python
-- FastAPI
-- Pydantic
+**Backend:** Python, FastAPI, Pydantic
 
-## AI / NLP
+**AI/NLP:** Sentence Transformers, Groq Llama 3.3 70B, RAG
 
-- Retrieval-Augmented Generation (RAG)
-- Sentence Transformers
-- Groq Llama 3.3 70B
-- Semantic Search
+**Database:** ChromaDB
 
-## Database
+**Document processing:** PyMuPDF
 
-- ChromaDB Vector Database
+**Frontend:** Streamlit
 
-## Document Processing
+**Testing:** Pytest
 
-- PyMuPDF
+**Reports:** ReportLab
 
-## Frontend
+## Project structure
 
-- Streamlit
-
-## Testing
-
-- Pytest
-
-## Report Generation
-
-- ReportLab
-
----
-
-# 📂 Project Structure
-
-```
-ResearchMindAI/
-
+```text
+ResearchMindAI-
 │
 ├── backend/
 │   ├── main.py
@@ -151,106 +92,90 @@ ResearchMindAI/
 │   └── pdf_report.py
 │
 ├── data/
-│
+├── database/
+├── vectorstore/
+├── outputs/
+├── screenshots/
 ├── tests/
 │
-├── vectorstore/
-│
-├── outputs/
-│
 ├── requirements.txt
-│
+├── pytest.ini
 ├── README.md
-│
-└── .env
-
+└── .gitignore
 ```
 
----
+## Setup
 
-# ⚙ Installation
-
-Clone repository:
+Clone the repository:
 
 ```bash
 git clone https://github.com/LA36791/ResearchMindAI-.git
-```
-
-Move into project:
-
-```bash
 cd ResearchMindAI-
 ```
 
-Create virtual environment:
+Create a virtual environment:
 
 ```bash
 python -m venv .venv
 ```
 
-Activate environment:
-
-### Windows
+On Windows:
 
 ```bash
 .venv\Scripts\activate
 ```
 
-Install dependencies:
+Install the required packages:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Create `.env` file:
+Create a `.env` file in the project folder:
 
-```
+```env
 GROQ_API_KEY=your_api_key_here
 ```
 
----
+The API key should not be committed to the repository.
 
-# ▶ Running Application
+## Running the project
 
-## Start Backend
+Start the FastAPI backend:
 
 ```bash
 uvicorn backend.main:app --reload
 ```
 
-Backend URL:
+The API will be available at:
 
-```
+```text
 http://127.0.0.1:8000
 ```
 
-Swagger Documentation:
+Swagger documentation:
 
-```
+```text
 http://127.0.0.1:8000/docs
 ```
 
----
-
-## Start Frontend
-
-Open another terminal:
+In another terminal, start the frontend:
 
 ```bash
 streamlit run frontend/app.py
 ```
 
----
+The Streamlit application can then be opened in the browser.
 
-# 📌 API Usage
+## API
 
-## Endpoint
+The main research endpoint is:
 
-```
+```text
 POST /research
 ```
 
-Example Request:
+Example request:
 
 ```json
 {
@@ -258,147 +183,100 @@ Example Request:
 }
 ```
 
-Response contains:
+The response includes the generated answer, optimized query, retrieved evidence, citations, confidence score, verification score, evidence strength, response time, and workflow information.
 
-- AI Generated Research Answer
-- Optimized Query
-- Supporting Evidence
-- Citations
-- Confidence Score
-- Verification Score
-- Evidence Strength
-- Response Time
-- Agent Workflow Status
+## Testing
 
----
+The project includes automated tests using Pytest.
 
-# 🤖 Autonomous Agent Workflow
-
-## 1. Query Intelligence Agent
-
-Improves the user research question for better retrieval.
-
-## 2. Retrieval Agent
-
-Searches the vector database for relevant document sections.
-
-## 3. Evidence Extraction Agent
-
-Extracts supporting passages from research documents.
-
-## 4. Reasoning Agent
-
-Generates a detailed research explanation using retrieved evidence.
-
-## 5. Citation Agent
-
-Creates source references for generated information.
-
-## 6. Verification Agent
-
-Checks whether generated claims are supported by retrieved evidence.
-
-## 7. Confidence Engine
-
-Calculates reliability based on evidence quality and verification.
-
----
-
-# 🔬 Research Output
-
-Each research response provides:
-
-### Answer
-
-AI-generated explanation based on retrieved research evidence.
-
-### Citations
-
-Source document references with page information.
-
-### Confidence Score
-
-Estimated reliability of the generated answer.
-
-### Evidence Strength
-
-Measures quality of retrieved supporting information.
-
-### Verification Score
-
-Indicates how strongly claims are supported.
-
----
-
-# 🧪 Testing
-
-Run tests:
+Run:
 
 ```bash
 pytest
 ```
 
----
+The tests cover important parts of the application including the retrieval and research workflow.
 
-# 📊 Current Capabilities
+## Evaluation
 
-✔ Research paper analysis
+I tested the system with different research questions to check retrieval quality, answer coverage, evidence strength, verification, citations, confidence scoring, and response time.
 
-✔ Semantic document retrieval
+One example test for the question:
 
-✔ Evidence-grounded generation
+```text
+Explain working of BERT and Transformer?
+```
 
-✔ Citation-based answers
+produced:
 
-✔ Confidence evaluation
+```text
+Confidence: 78
+Evidence Strength: Good
+Verification: 80
+Answer Coverage: 90
+Retrieved Sources: 5
+Response Time: 4.341 seconds
+```
 
-✔ Automated research reports
+These scores are application-level evaluation indicators and should not be treated as guarantees that an answer is completely correct.
 
-✔ REST API integration
+Testing also helped identify areas that still need improvement, especially retrieval breadth, source diversity, and making sure every part of a generated answer has sufficiently strong supporting evidence.
 
-✔ Interactive Streamlit dashboard
+## Rooman AI Challenge
 
-✔ PDF export functionality
+ResearchMindAI was developed for the Research Agent with Citations category.
 
----
+The project supports the main requirements of that category:
 
-# 🔮 Future Improvements
+* Accepts research questions from the user
+* Uses academic source documents
+* Retrieves relevant passages using semantic search
+* Generates an answer using an LLM
+* Provides citations
+* Verifies the generated answer against retrieved evidence
+* Indicates when evidence is weak through its verification and confidence signals
+* Provides a runnable FastAPI backend and Streamlit interface
+* Includes tests, screenshots, sample results, and setup instructions
 
-- Web research integration
-- Advanced reranking models
-- Sentence-level citations
-- Multi-document comparison
-- Research memory
-- Knowledge graphs
-- Cloud deployment
-- Docker support
+## Design choices
 
----
+I chose RAG because the purpose of the project is to answer questions using research documents rather than relying only on the language model's existing knowledge.
 
-# 👩‍💻 Author
+ChromaDB was used for storing and retrieving document embeddings. Sentence Transformers provide the semantic representations used for retrieval.
+
+Groq Llama 3.3 70B was selected for answer generation because it provides strong language generation with fast inference.
+
+An evidence verification stage was added because a good-looking LLM response is not necessarily supported by the retrieved documents.
+
+## Limitations
+
+The current version works mainly with the research documents available in the local document collection.
+
+Retrieval quality can vary depending on the question and the available documents. Questions covering multiple topics may require better query decomposition and reranking.
+
+The confidence and verification scores are useful indicators, but they are not mathematical guarantees of correctness.
+
+The current system can also be improved with more precise sentence-level citations and claim-to-source verification.
+
+## Future improvements
+
+Possible improvements include better reranking, sentence-level citations, stronger claim verification, multi-document comparison, web research, research memory, knowledge graphs, and cloud deployment.
+
+## Project screenshots and demo
+
+Screenshots of the application and research results are included in the `screenshots` folder.
+
+A short frontend demonstration is also included with the project submission materials.
+
+## Author
 
 **Lavanya D**
 
-B.Tech Computer Science Engineering  
+B.Tech Computer Science Engineering
 Artificial Intelligence & Machine Learning
 
-Built for:
+Built for the Rooman Technologies Junior AI Research Associate Selection Round.
 
-**Rooman AI Challenge – Junior AI Research Associate Selection Round**
+## License
 
----
-
-# ⭐ Project Highlights
-
-- Autonomous AI Research Agent
-- Retrieval-Augmented Generation Pipeline
-- Evidence Verification System
-- Citation-Based AI Answers
-- Multi-Agent Workflow
-- Production-style AI Architecture
-
----
-
-# 📄 License
-
-Educational and research project developed for AI innovation purposes.
+Educational and research project developed for AI innovation and demonstration purposes.
