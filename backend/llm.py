@@ -58,7 +58,7 @@ client = Groq(
 
 
 
-MODEL = "llama-3.3-70b-versatile"
+MODEL = "openai/gpt-oss-120b"
 
 
 
@@ -102,7 +102,7 @@ Question:
 
             temperature=0.1,
 
-            max_tokens=80
+            max_tokens=200
         )
 
 
